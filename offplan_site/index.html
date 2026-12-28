@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OFFPLAN. — art beyond the blueprint. Autorskie malarstwo, forma, faktura i intuicja.">
+  <title>OFFPLAN. — Art beyond the blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/">OFFPLAN<span>.</span></a>
+  <nav><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a><a class="admin-link" href="/admin/">Admin ↗</a></nav>
+  <button class="menu-toggle" aria-label="Otwórz menu">☰</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">INDEPENDENT ART PROJECT · 2026</p><h1>Art beyond<br>the blueprint.</h1><span class="short-rule"></span><p class="hero-note">Some things are better left unplanned.</p><a class="scroll-link" href="#works">SCROLL TO EXPLORE <span>↓</span></a></div>
+    <div class="hero-art" id="hero-art"><img src="/images/demo/work-01.svg" alt="Abstrakcyjna praca OFFPLAN"></div>
+  </section>
+  <section class="works-section section-wrap" id="works">
+    <div class="section-heading"><div><p class="eyebrow">A SELECTION OF ORIGINAL WORKS</p><h2>Works</h2></div><span class="view-label">SELECTED WORKS ↘</span></div>
+    <div class="works-grid" id="works-grid"><p class="loading">Loading works…</p></div>
+  </section>
+  <section class="about-section section-wrap" id="about">
+    <div class="about-title"><p class="eyebrow">A LITTLE ABOUT THE PROCESS</p><h2>About</h2></div>
+    <p class="about-copy">A technical mind.<br>An artistic soul.<br><span>Finding a balance between structure, intuition and the unexpected.</span></p>
+    <div class="about-image"><img src="/images/demo/work-03.svg" alt="Detal abstrakcyjnej pracy"></div>
+  </section>
+  <footer class="site-footer section-wrap" id="contact"><div><p class="eyebrow">HAVE A QUESTION ABOUT A WORK?</p><h2>Get in touch.</h2></div><a href="mailto:hello@offplan.art">hello@offplan.art <span>↗</span></a><a class="instagram" href="#" aria-label="Instagram">Instagram ↗</a><p class="copyright">© OFFPLAN. 2026</p></footer>
+</main>
+<script src="/assets/app.js"></script>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  if (window.netlifyIdentity) { window.netlifyIdentity.on("init", user => { if (!user) window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; }); }); }
+</script>
+</body></html>
