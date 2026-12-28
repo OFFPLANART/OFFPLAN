@@ -3,7 +3,7 @@ backend:
   repo: OFFPLANART/OFFPLAN
   branch: main
 
-media_folder: "images/uploads"
+media_folder: "offplan_site/images/uploads"
 public_folder: "/images/uploads"
 
 publish_mode: editorial_workflow
@@ -14,7 +14,7 @@ collections:
     files:
       - name: "works"
         label: "Galeria prac"
-        file: "content/works.json"
+        file: "offplan_site/content/works.json"
         format: "json"
         fields:
           - label: "Prace"

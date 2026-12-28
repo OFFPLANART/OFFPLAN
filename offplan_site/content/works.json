@@ -1,68 +1,60 @@
 {
   "works": [
     {
-      "title": "Untitled No. 01",
-      "slug": "untitled-no-01",
-      "image": "/images/demo/work-01.svg",
-      "gallery": [
-        "/images/demo/work-01.svg"
-      ],
-      "year": "2026",
-      "dimensions": "100 × 120 cm",
-      "technique": "Akryl, technika mieszana",
-      "description": "Przykładowy opis pracy. Zastąp go własnym tekstem lub pozostaw puste pole.",
+      "salePrice": "",
       "price": "1800",
-      "salePrice": "",
+      "slug": "untitled-no-01",
+      "dimensions": "100 × 120 cm",
+      "featured": true,
+      "technique": "Akryl, technika mieszana",
+      "gallery": [],
       "status": "available",
-      "featured": true
+      "title": "OFFPLAN No. 01",
+      "image": "/images/uploads/img_1491.jpg",
+      "description": "Przykładowy opis pracy. Zastąp go własnym tekstem lub pozostaw puste pole.",
+      "year": "2026"
     },
     {
-      "title": "Untitled No. 02",
-      "slug": "untitled-no-02",
-      "image": "/images/demo/work-02.svg",
-      "gallery": [
-        "/images/demo/work-02.svg"
-      ],
-      "year": "2026",
-      "dimensions": "80 × 100 cm",
-      "technique": "Akryl, struktura",
-      "description": "",
-      "price": "2100",
       "salePrice": "1850",
+      "price": "2100",
+      "slug": "untitled-no-02",
+      "dimensions": "80 × 100 cm",
+      "featured": true,
+      "technique": "Akryl, struktura",
+      "gallery": [],
       "status": "available",
-      "featured": true
+      "title": "OFFPLAN No. 02",
+      "image": "/images/uploads/img_1487.jpg",
+      "description": "",
+      "year": "2026"
     },
     {
-      "title": "Untitled No. 03",
-      "slug": "untitled-no-03",
-      "image": "/images/demo/work-03.svg",
-      "gallery": [
-        "/images/demo/work-03.svg"
-      ],
-      "year": "2026",
-      "dimensions": "90 × 110 cm",
-      "technique": "Akryl na płótnie",
-      "description": "",
+      "salePrice": "",
       "price": "",
-      "salePrice": "",
+      "slug": "untitled-no-03",
+      "dimensions": "90 × 110 cm",
+      "featured": true,
+      "technique": "Akryl na płótnie",
+      "gallery": [],
       "status": "sold",
-      "featured": true
+      "title": "OFFPLAN No. 03",
+      "image": "/images/uploads/img_1488.jpg",
+      "description": "",
+      "year": "2026"
     },
     {
-      "title": "Untitled No. 04",
-      "slug": "untitled-no-04",
-      "image": "/images/demo/work-04.svg",
-      "gallery": [
-        "/images/demo/work-04.svg"
-      ],
-      "year": "2026",
-      "dimensions": "70 × 90 cm",
-      "technique": "Technika mieszana",
-      "description": "",
-      "price": "1450",
       "salePrice": "",
+      "price": "1450",
+      "slug": "untitled-no-04",
+      "dimensions": "70 × 90 cm",
+      "featured": false,
+      "technique": "Technika mieszana",
+      "gallery": [],
       "status": "available",
-      "featured": false
+      "title": "OFFPLAN No. 04",
+      "image": "/images/uploads/img_1483.jpg",
+      "description": "",
+      "year": "2026"
     }
   ]
 }
