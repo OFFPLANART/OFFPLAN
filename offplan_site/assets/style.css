@@ -788,3 +788,26 @@ body:not(.detail-page) .site-footer .eyebrow {
     opacity: .73;
   }
 }
+
+/* Mobile contact — calm typography and plain contact links. */
+#contact .instagram .contact-arrow {margin-left: 0;}
+@media (max-width: 600px) {
+  #contact.site-footer {
+    padding-block: 36px 22px;
+    gap: 3px;
+  }
+  #contact.site-footer > div {margin-bottom: 13px;}
+  #contact.site-footer > a {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 5vw, 1.35rem);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -.015em;
+    color: var(--ink);
+    min-height: 44px;
+    padding: 5px 0;
+  }
+  #contact.site-footer .instagram {font-size: clamp(1.15rem, 5vw, 1.35rem);}
+  #contact .contact-arrow {display: none;}
+  #contact .copyright {margin-top: 15px;}
+}
