@@ -1,12 +1,11 @@
 {
   "homepage": {
-    "hero_image": "/images/uploads/img_1491.jpg",
     "hero_x": 50,
     "hero_y": 100,
     "hero_zoom": 100,
-    "about_image": "/images/uploads/img_1483.jpg",
+    "about_image": "/images/uploads/abstrakcyjna-fala-impasto-na-dwóch-tłach.png",
     "about_x": 50,
-    "about_y": 50,
+    "about_y": 65,
     "about_zoom": 100
   },
   "works": [
@@ -20,7 +19,7 @@
       "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 01",
-      "image": "/images/uploads/img_1491.jpg",
+      "image": "/images/uploads/abstrakcyjny-łuk-burgundowej-impasty.png",
       "description": "Przykładowy opis pracy. Zastąp go własnym tekstem lub pozostaw puste pole.",
       "year": "2026"
     },
@@ -34,7 +33,7 @@
       "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 02",
-      "image": "/images/uploads/img_1487.jpg",
+      "image": "/images/uploads/monochromatyczny-impastowy-wir-farby.png",
       "description": "",
       "year": "2026"
     },
@@ -48,7 +47,7 @@
       "gallery": [],
       "status": "sold",
       "title": "OFFPLAN No. 03",
-      "image": "/images/uploads/img_1488.jpg",
+      "image": "/images/uploads/różowe-impasto-z-abstrakcyjną-smugą.png",
       "description": "",
       "year": "2026"
     },
@@ -62,7 +61,7 @@
       "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 04",
-      "image": "/images/uploads/img_1483.jpg",
+      "image": "/images/uploads/abstrakcyjne-kontury-na-kremowym-tle.png",
       "description": "",
       "year": "2026"
     }
