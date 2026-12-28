@@ -3,7 +3,7 @@
     "hero_x": 50,
     "hero_y": 100,
     "hero_zoom": 100,
-    "about_image": "/images/uploads/abstrakcyjna-fala-impasto-na-dwóch-tłach.png",
+    "about_image": "/images/uploads/abstrakcyjne-kontury-na-kremowym-tle.png",
     "about_x": 50,
     "about_y": 65,
     "about_zoom": 100
@@ -61,8 +61,20 @@
       "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 04",
-      "image": "/images/uploads/abstrakcyjne-kontury-na-kremowym-tle.png",
+      "image": "/images/uploads/abstrakcyjna-fala-impasto-na-dwóch-tłach.png",
       "description": "",
+      "year": "2026"
+    },
+    {
+      "price": "1500",
+      "slug": "untitled-no-05",
+      "dimensions": "100x120",
+      "featured": false,
+      "technique": "Akryl",
+      "gallery": [],
+      "status": "available",
+      "title": "OFFPLAN No. 05",
+      "image": "/images/uploads/abstrakcyjna-fala-w-odcieniach-ziemi.png",
       "year": "2026"
     }
   ]
