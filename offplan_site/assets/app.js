@@ -203,4 +203,56 @@ function initMenu(){
     if(!event.matches)setOpen(false);
   });
 }
-document.addEventListener('DOMContentLoaded',()=>{renderGallery();renderDetail();initMenu()});
+function initAboutNavigation(){
+  const about=document.getElementById('about');
+  const contact=document.getElementById('contact');
+  const main=about?.closest('main');
+  if(!about||!contact||!main)return;
+
+  let follow=false;
+  let frame=0;
+  function centerAbout(){
+    if(!follow||location.hash!=='#about')return;
+    const viewport=document.documentElement.clientHeight;
+    const height=about.getBoundingClientRect().height;
+    // The short footer alone cannot always provide enough space to center About.
+    const extra=Math.max(0,Math.ceil((viewport-height)/2-contact.getBoundingClientRect().height));
+    main.style.paddingBottom=extra?extra+'px':'';
+    about.scrollIntoView({block:height>viewport?'start':'center'});
+  }
+  function scheduleCenter(){
+    if(!follow)return;
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(centerAbout);
+  }
+  function syncHash(){
+    follow=location.hash==='#about';
+    if(follow)scheduleCenter();
+    else{
+      cancelAnimationFrame(frame);
+      main.style.paddingBottom='';
+    }
+  }
+
+  document.querySelectorAll('a[href="#about"]').forEach(link=>link.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(location.hash!=='#about')history.pushState(null,'','#about');
+    syncHash();
+  }));
+  window.addEventListener('hashchange',syncHash);
+  window.addEventListener('resize',scheduleCenter);
+  window.addEventListener('load',scheduleCenter);
+  // Recenter while the gallery's asynchronous photos settle, unless the visitor
+  // has taken over scrolling. This also handles links from artwork detail pages.
+  if(typeof ResizeObserver==='function'){
+    const observer=new ResizeObserver(scheduleCenter);
+    [document.querySelector('#works-grid'),about,contact].filter(Boolean).forEach(el=>observer.observe(el));
+  }
+  ['wheel','touchstart','pointerdown'].forEach(type=>window.addEventListener(type,()=>{follow=false;},{passive:true,capture:true}));
+  document.addEventListener('keydown',event=>{
+    if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))follow=false;
+  });
+  syncHash();
+}
+document.addEventListener('DOMContentLoaded',()=>{renderGallery();renderDetail();initMenu();initAboutNavigation()});
