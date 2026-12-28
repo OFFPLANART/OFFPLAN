@@ -706,3 +706,40 @@ body.artwork-lightbox-open {overflow: hidden;}
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto;}
 }
+
+/* Typography refinement — clearer navigation, headings and artist statement. */
+.site-header nav {font-size: 15px;}
+body:not(.detail-page) .works-section .section-heading h2 {
+  font-size: clamp(2.9rem, 4.7vw, 4.9rem);
+}
+body:not(.detail-page) .about-title h2 {
+  font-size: clamp(2.75rem, 3.8vw, 3.6rem);
+}
+body:not(.detail-page) .site-footer h2 {
+  font-size: clamp(2.25rem, 3.1vw, 3rem);
+}
+body:not(.detail-page) .works-section .section-heading .eyebrow,
+body:not(.detail-page) .about-title .eyebrow,
+body:not(.detail-page) .site-footer .eyebrow {
+  font-size: 11px;
+  letter-spacing: .15em;
+}
+.about-copy {
+  font-size: clamp(1.5rem, 2.05vw, 2rem);
+  line-height: 1.35;
+}
+.about-copy em {font-style: italic;}
+.about-copy span {
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.7;
+  margin-top: 12px;
+}
+.detail-page .site-footer {padding-top: 0;}
+@media (max-width: 800px) {
+  .site-header nav {font-size: 14px;}
+}
+@media (max-width: 600px) {
+  .site-header nav a:not(.admin-link) {font-size: 16px;}
+  .about-copy {font-size: clamp(1.65rem, 7vw, 2.15rem);}
+  .about-copy span {font-size: 15px;}
+}

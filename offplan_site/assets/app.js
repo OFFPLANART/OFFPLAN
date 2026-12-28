@@ -69,8 +69,6 @@ async function renderDetail(){
       <a class="inquiry-button" id="ask-work" href="${esc(enquiry)}">Ask about this work <span aria-hidden="true">↗</span></a>
     </div>
   </article>${lightbox}`;
-  const footerInquiry=document.querySelector('#inquiry-link');
-  if(footerInquiry)footerInquiry.href=enquiry;
   if(!hasPhotos)return;
 
   const image=root.querySelector('#main-art-image');
