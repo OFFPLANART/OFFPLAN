@@ -1,0 +1,42 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "site"
+    label: "OFFPLAN — zawartość"
+    files:
+      - name: "works"
+        label: "Galeria prac"
+        file: "content/works.json"
+        format: "json"
+        fields:
+          - label: "Prace"
+            name: "works"
+            widget: "list"
+            summary: "{{fields.title}} · {{fields.status}}"
+            fields:
+              - { label: "Tytuł pracy", name: "title", widget: "string" }
+              - { label: "Adres / slug", name: "slug", widget: "string", hint: "Bez spacji, np. untitled-no-05" }
+              - { label: "Zdjęcie główne", name: "image", widget: "image" }
+              - { label: "Dodatkowe zdjęcia", name: "gallery", widget: "list", field: { label: "Zdjęcie", name: "image", widget: "image" }, required: false }
+              - { label: "Rok", name: "year", widget: "string", required: false }
+              - { label: "Wymiary", name: "dimensions", widget: "string", required: false, hint: "Np. 100 × 120 cm" }
+              - { label: "Technika", name: "technique", widget: "string", required: false }
+              - { label: "Opis", name: "description", widget: "text", required: false }
+              - { label: "Cena (PLN)", name: "price", widget: "string", required: false }
+              - { label: "Cena promocyjna (PLN)", name: "salePrice", widget: "string", required: false }
+              - label: "Dostępność"
+                name: "status"
+                widget: "select"
+                options:
+                  - { label: "Dostępny", value: "available" }
+                  - { label: "Zarezerwowany", value: "reserved" }
+                  - { label: "Sprzedany", value: "sold" }
+                default: "available"
+              - { label: "Wyróżnij na stronie głównej", name: "featured", widget: "boolean", default: false, required: false }
