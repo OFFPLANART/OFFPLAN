@@ -767,7 +767,7 @@ body:not(.detail-page) .site-footer .eyebrow {
 }
 
 /* Mobile gallery: retain the editorial variation, but center each painting.
-   A quiet contour motif balances the text-only hero; desktop stays unchanged. */
+   Soft organic forms balance the text-only hero; desktop stays unchanged. */
 @media (max-width: 600px) {
   .works-grid > .work-card:nth-child(n),
   .works-grid > .work-card:last-child:nth-child(odd) {
@@ -781,11 +781,11 @@ body:not(.detail-page) .site-footer .eyebrow {
     z-index: 0;
     pointer-events: none;
     top: 0;
-    right: -9px;
+    right: 0;
     bottom: 0;
     width: clamp(150px, 42vw, 300px);
-    background: url("/images/hero-contours.svg") no-repeat right center / 100% 100%;
-    opacity: .73;
+    background: url("/images/hero-soft-forms.svg") no-repeat right center / 100% 100%;
+    opacity: 1;
   }
 }
 
