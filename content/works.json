@@ -7,9 +7,7 @@
       "dimensions": "100 × 120 cm",
       "featured": true,
       "technique": "Akryl, technika mieszana",
-      "gallery": [
-        "/images/demo/work-01.svg"
-      ],
+      "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 01",
       "image": "/images/uploads/img_1491.jpg",
@@ -23,9 +21,7 @@
       "dimensions": "80 × 100 cm",
       "featured": true,
       "technique": "Akryl, struktura",
-      "gallery": [
-        "/images/demo/work-02.svg"
-      ],
+      "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 02",
       "image": "/images/uploads/img_1487.jpg",
@@ -39,9 +35,7 @@
       "dimensions": "90 × 110 cm",
       "featured": true,
       "technique": "Akryl na płótnie",
-      "gallery": [
-        "/images/demo/work-03.svg"
-      ],
+      "gallery": [],
       "status": "sold",
       "title": "OFFPLAN No. 03",
       "image": "/images/uploads/img_1488.jpg",
@@ -55,9 +49,7 @@
       "dimensions": "70 × 90 cm",
       "featured": false,
       "technique": "Technika mieszana",
-      "gallery": [
-        "/images/demo/work-04.svg"
-      ],
+      "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 04",
       "image": "/images/uploads/img_1483.jpg",
