@@ -1,9 +1,9 @@
 {
   "homepage": {
     "hero_x": 50,
-    "hero_y": 50,
+    "hero_y": 100,
     "hero_zoom": 100,
-    "about_image": "/images/uploads/img_1488.jpg",
+    "about_image": "/images/uploads/img_1483.jpg",
     "about_x": 50,
     "about_y": 50,
     "about_zoom": 100
