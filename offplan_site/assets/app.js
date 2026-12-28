@@ -145,4 +145,33 @@ async function renderDetail(){
     selectPhoto(selected+(event.key==='ArrowRight'?1:-1));
   });
 }
-document.addEventListener('DOMContentLoaded',()=>{renderGallery();renderDetail();const t=document.querySelector('.menu-toggle');if(t)t.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('menu-open'))});
+function initMenu(){
+  const header=document.querySelector('.site-header');
+  const toggle=header?.querySelector('.menu-toggle');
+  const nav=header?.querySelector('nav');
+  if(!toggle||!nav)return;
+  if(!nav.id)nav.id='site-navigation';
+  toggle.setAttribute('aria-controls',nav.id);
+  const setOpen=open=>{
+    header.classList.toggle('menu-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Zamknij menu':'Otwórz menu');
+  };
+  setOpen(false);
+  toggle.addEventListener('click',()=>setOpen(!header.classList.contains('menu-open')));
+  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setOpen(false)));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&header.classList.contains('menu-open')){
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click',event=>{
+    if(header.classList.contains('menu-open')&&!header.contains(event.target))setOpen(false);
+  });
+  const narrow=window.matchMedia('(max-width:600px)');
+  narrow.addEventListener('change',event=>{
+    if(!event.matches)setOpen(false);
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{renderGallery();renderDetail();initMenu()});
