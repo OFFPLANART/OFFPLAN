@@ -20,7 +20,7 @@ To jest pierwsza wersja portfolio. Przykładowe grafiki SVG są wyłącznie plac
 Wejdź na `/admin/`, zaloguj się, otwórz „Galeria prac” i dodaj kolejny element. Uzupełnij slug, zdjęcie główne i opcjonalnie zdjęcia dodatkowe, wymiary, technikę, rok, cenę i status. Cena jest pokazywana dopiero na stronie konkretnej pracy, nigdy na miniaturze galerii.
 
 ## Ważne przed uruchomieniem
-- Zmień `hello@offplan.art` w plikach `index.html`, `work.html` i `assets/app.js` na właściwy adres kontaktowy, jeśli będzie inny.
+- Numer kontaktowy `+48 796 445 777` jest podany w pliku `index.html` oraz przycisku na kartach prac w `assets/app.js`.
 - Podmień link Instagram w `index.html`.
 - Przed publicznym uruchomieniem dodaj własne zdjęcia i uzupełnij informacje o autorze.
 - To starter techniczny, nie gotowa publikacja. Panel CMS wymaga skonfigurowania Netlify Identity i Git Gateway.

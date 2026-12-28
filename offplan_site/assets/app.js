@@ -58,9 +58,7 @@ async function renderDetail(){
   const specRows=[['Technique',work.technique],['Dimensions',work.dimensions],['Year',work.year]]
     .filter(row=>row[1])
     .map(([label,value])=>`<div class="spec-row"><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('');
-  const subject=encodeURIComponent('Enquiry about: '+title);
-  const body=encodeURIComponent('Hello,\n\nI would like to ask about the artwork: '+title+'.\n\n');
-  const enquiry=`mailto:hello@offplan.art?subject=${subject}&body=${body}`;
+  const enquiry="tel:+48796445777";
   const photoAlt=index=>multiple?`${title} — image ${index+1} of ${pics.length}`:title;
   const counter=index=>`${String(index+1).padStart(2,'0')} / ${String(pics.length).padStart(2,'0')}`;
   const pager=(placement)=>multiple?`<div class="${placement==='lightbox'?'lightbox-pager':'detail-pager'}" aria-label="Image navigation">
@@ -97,7 +95,7 @@ async function renderDetail(){
       ${specRows?`<dl class="detail-specs">${specRows}</dl>`:''}
       ${work.description?`<p class="detail-description">${esc(work.description)}</p>`:''}
       ${current?`<div class="price-block">${sale&&work.price?`<span class="price-old">${esc(money(work.price))}</span>`:''}<span class="price-current">${esc(money(current))}</span></div>`:''}
-      <a class="inquiry-button" id="ask-work" href="${esc(enquiry)}">Ask about this work <span aria-hidden="true">↗</span></a>
+      <a class="inquiry-button" id="ask-work" href="${esc(enquiry)}" aria-label="Call OFFPLAN about ${esc(title)} at +48 796 445 777">Call +48 796 445 777 <span aria-hidden="true">↗</span></a>
     </div>
   </article>${lightbox}`;
   if(!hasPhotos)return;
