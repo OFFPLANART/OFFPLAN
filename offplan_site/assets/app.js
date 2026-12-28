@@ -1,7 +1,38 @@
-async function loadWorks(){try{const r=await fetch('/content/works.json');if(!r.ok)throw new Error('Content unavailable');return (await r.json()).works||[]}catch(e){return []}}
+async function loadContent(){try{const r=await fetch('/content/works.json');if(!r.ok)throw new Error('Content unavailable');return await r.json()||{}}catch(e){return {}}}
+async function loadWorks(){const data=await loadContent();return Array.isArray(data.works)?data.works:[]}
 function money(v){if(!v)return '';const n=Number(String(v).replace(',','.'));return Number.isFinite(n)?new Intl.NumberFormat('pl-PL').format(n)+' zł':v+' zł'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function renderGallery(){const grid=document.querySelector('#works-grid');if(!grid)return;const works=await loadWorks();if(!works.length){grid.innerHTML='<p class="loading">Works coming soon.</p>';return}grid.innerHTML=works.map(w=>`<a class="work-card" href="/work.html?slug=${encodeURIComponent(w.slug||'')}"><img loading="lazy" src="${esc(w.image||'')}" alt="${esc(w.title||'Artwork')}"><div class="work-meta"><span class="work-title">${esc(w.title||'Untitled')}</span><span class="work-dim">${esc(w.dimensions||'')}</span></div></a>`).join('');const hero=document.querySelector('#hero-art img');const featured=works.find(w=>w.featured&&w.image)||works.find(w=>w.image);if(hero&&featured){hero.src=featured.image;hero.alt=featured.title||'OFFPLAN artwork'}const about=document.querySelector('.about-image img');const aboutWork=works[2]?.image?works[2]:featured;if(about&&aboutWork){about.src=aboutWork.image;about.alt='Detail of '+(aboutWork.title||'OFFPLAN artwork')}}
+function clampFrameValue(value,min,max,fallback){
+  if(value===undefined||value===null||value==='')return fallback;
+  const number=Number(value);
+  return Number.isFinite(number)?Math.max(min,Math.min(max,number)):fallback;
+}
+function applyHomeFrame(img,settings,prefix,src,alt){
+  if(!img||!src)return;
+  img.src=src;
+  img.alt=alt;
+  const x=clampFrameValue(settings[prefix+'_x'],0,100,50);
+  const y=clampFrameValue(settings[prefix+'_y'],0,100,50);
+  const zoom=clampFrameValue(settings[prefix+'_zoom'],100,250,100)/100;
+  img.style.objectPosition=x+'% '+y+'%';
+  img.style.transformOrigin=x+'% '+y+'%';
+  img.style.transform='scale('+zoom+')';
+}
+async function renderGallery(){
+  const grid=document.querySelector('#works-grid');
+  if(!grid)return;
+  const data=await loadContent();
+  const works=Array.isArray(data.works)?data.works:[];
+  const settings=data.homepage||{};
+  if(!works.length){grid.innerHTML='<p class="loading">Works coming soon.</p>'}
+  else {grid.innerHTML=works.map(w=>`<a class="work-card" href="/work.html?slug=${encodeURIComponent(w.slug||'')}"><img loading="lazy" src="${esc(w.image||'')}" alt="${esc(w.title||'Artwork')}"><div class="work-meta"><span class="work-title">${esc(w.title||'Untitled')}</span><span class="work-dim">${esc(w.dimensions||'')}</span></div></a>`).join('')}
+  const featured=works.find(w=>w.featured&&w.image)||works.find(w=>w.image);
+  if(featured)applyHomeFrame(document.querySelector('#hero-art img'),settings,'hero',featured.image,featured.title||'OFFPLAN artwork');
+  const aboutWork=works[2]?.image?works[2]:featured;
+  const aboutPath=settings.about_image||aboutWork?.image;
+  if(aboutPath)applyHomeFrame(document.querySelector('.about-image img'),settings,'about',aboutPath,
+    settings.about_image?'OFFPLAN artwork detail':'Detail of '+(aboutWork.title||'OFFPLAN artwork'));
+}
 async function renderDetail(){
   const root=document.querySelector('#work-detail');
   if(!root)return;

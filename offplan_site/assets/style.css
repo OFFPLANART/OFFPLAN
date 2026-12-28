@@ -743,3 +743,25 @@ body:not(.detail-page) .site-footer .eyebrow {
   .about-copy {font-size: clamp(1.65rem, 7vw, 2.15rem);}
   .about-copy span {font-size: 15px;}
 }
+
+/* Home artwork crops are presentation-only. Hide the repeated hero artwork in the
+   narrow, stacked layouts and let visitors reach the full Works gallery sooner. */
+.hero-art img, .about-image img {object-fit: cover; transform-origin: center;}
+@media (max-width: 600px), (max-width: 800px) and (orientation: portrait) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-copy {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: clamp(32px, 8vw, 58px) 7% 26px;
+  }
+  .hero-art {display: none;}
+  .hero .scroll-link {position: static; margin-top: 12px;}
+}
