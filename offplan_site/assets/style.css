@@ -73,6 +73,20 @@
 }
 .hero-art img {width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;}
 
+/* A narrow paper-toned transition keeps overlapping type readable on dark works.
+   This affects only the hero presentation, never the artwork file or detail page. */
+@media(min-width:601px) {
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--hero-title-size) * 1.8);
+    max-width: 24%;
+    background: linear-gradient(90deg, rgba(241,236,228,.76) 0%, rgba(241,236,228,.62) 55%, rgba(241,236,228,0) 100%);
+    pointer-events: none;
+  }
+}
+
 /* Keep the existing navigation and a compact masthead on tablets. */
 @media(max-width:800px) {
   .site-header {height:76px;padding:0 5%}
