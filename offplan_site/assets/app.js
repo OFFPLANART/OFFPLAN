@@ -2,12 +2,147 @@ async function loadWorks(){try{const r=await fetch('/content/works.json');if(!r.
 function money(v){if(!v)return '';const n=Number(String(v).replace(',','.'));return Number.isFinite(n)?new Intl.NumberFormat('pl-PL').format(n)+' zł':v+' zł'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function renderGallery(){const grid=document.querySelector('#works-grid');if(!grid)return;const works=await loadWorks();if(!works.length){grid.innerHTML='<p class="loading">Works coming soon.</p>';return}grid.innerHTML=works.map(w=>`<a class="work-card" href="/work.html?slug=${encodeURIComponent(w.slug||'')}"><img loading="lazy" src="${esc(w.image||'')}" alt="${esc(w.title||'Artwork')}"><div class="work-meta"><span class="work-title">${esc(w.title||'Untitled')}</span><span class="work-dim">${esc(w.dimensions||'')}</span></div></a>`).join('');const hero=document.querySelector('#hero-art img');const featured=works.find(w=>w.featured&&w.image);if(hero&&featured)hero.src=featured.image}
-async function renderDetail(){const root=document.querySelector('#work-detail');if(!root)return;const slug=new URLSearchParams(location.search).get('slug');const works=await loadWorks();const w=works.find(x=>x.slug===slug);if(!w){root.innerHTML='<div class="not-found">Work not found.</div>';return}
-const pics=[w.image,...(w.gallery||[])].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);
-const statusMap={available:'Available',reserved:'Reserved',sold:'Sold'};
-const sale=!!w.salePrice;const current=sale?w.salePrice:w.price;
-root.innerHTML=`<div class="detail-layout"><div class="detail-visual"><img class="detail-main-image" id="main-art-image" src="${esc(pics[0]||'')}" alt="${esc(w.title)}"><div class="detail-thumbs">${pics.map((p,i)=>`<button class="${i===0?'active':''}" data-image="${esc(p)}" aria-label="Zdjęcie ${i+1}"><img src="${esc(p)}" alt=""></button>`).join('')}</div></div><div class="detail-info"><p class="eyebrow">OFFPLAN. / ORIGINAL ARTWORK</p><h1>${esc(w.title||'Untitled')}</h1><div class="detail-specs">${[['Year',w.year],['Dimensions',w.dimensions],['Technique',w.technique]].filter(x=>x[1]).map(x=>`<div class="spec-row"><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join('')}</div>${current?`<div class="price-block">${sale&&w.price?`<span class="price-old">${money(w.price)}</span>`:''}<span class="price-current">${money(current)}</span>${sale?'<div class="sale-note">SPECIAL PRICE</div>':''}</div>`:''}<div class="status ${esc(w.status||'')}">${statusMap[w.status]||''}</div>${w.description?`<p class="detail-description">${esc(w.description)}</p>`:''}<a class="inquiry-button" id="ask-work" href="#">Ask about this work ↗</a></div></div>`;
-root.querySelectorAll('.detail-thumbs button').forEach(btn=>btn.addEventListener('click',()=>{root.querySelector('#main-art-image').src=btn.dataset.image;root.querySelectorAll('.detail-thumbs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}));
-const ask=root.querySelector('#ask-work');const subject=encodeURIComponent('Enquiry about: '+(w.title||'OFFPLAN artwork'));const body=encodeURIComponent('Hello,\n\nI would like to ask about the artwork: '+(w.title||'')+'.\n\n');ask.href='mailto:hello@offplan.art?subject='+subject+'&body='+body;
+async function renderDetail(){
+  const root=document.querySelector('#work-detail');
+  if(!root)return;
+  const slug=new URLSearchParams(location.search).get('slug');
+  const works=await loadWorks();
+  const work=works.find(x=>x.slug===slug);
+  if(!work){
+    root.innerHTML='<div class="not-found">Work not found.</div>';
+    return;
+  }
+  const title=String(work.title||'Untitled');
+  const photoPaths=[work.image,...(Array.isArray(work.gallery)?work.gallery:[])]
+    .map(item=>typeof item==='string'?item:item?.image)
+    .filter(path=>typeof path==='string'&&path.trim())
+    .map(path=>path.trim());
+  const pics=[...new Set(photoPaths)];
+  const hasPhotos=pics.length>0;
+  const multiple=pics.length>1;
+  const statusMap={available:'Available',reserved:'Reserved',sold:'Sold'};
+  const status=Object.hasOwn(statusMap,work.status)?work.status:'';
+  const sale=!!work.salePrice;
+  const current=sale?work.salePrice:work.price;
+  const specRows=[['Technique',work.technique],['Dimensions',work.dimensions],['Year',work.year]]
+    .filter(row=>row[1])
+    .map(([label,value])=>`<div class="spec-row"><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('');
+  const subject=encodeURIComponent('Enquiry about: '+title);
+  const body=encodeURIComponent('Hello,\n\nI would like to ask about the artwork: '+title+'.\n\n');
+  const enquiry=`mailto:hello@offplan.art?subject=${subject}&body=${body}`;
+  const photoAlt=index=>multiple?`${title} — image ${index+1} of ${pics.length}`:title;
+  const counter=index=>`${String(index+1).padStart(2,'0')} / ${String(pics.length).padStart(2,'0')}`;
+  const pager=(placement)=>multiple?`<div class="${placement==='lightbox'?'lightbox-pager':'detail-pager'}" aria-label="Image navigation">
+    <button type="button" data-photo-step="-1" aria-label="Previous image">←</button>
+    <span class="photo-counter" data-photo-counter aria-live="polite">${counter(0)}</span>
+    <button type="button" data-photo-step="1" aria-label="Next image">→</button>
+  </div>`:'';
+  const thumbnails=multiple?`<div class="detail-thumbs" aria-label="Artwork photographs">
+    ${pics.map((path,i)=>`<button type="button" class="${i===0?'active':''}" data-photo-index="${i}" aria-label="View image ${i+1} of ${pics.length}" aria-pressed="${i===0}"><img loading="lazy" src="${esc(path)}" alt=""></button>`).join('')}
+  </div>`:'';
+  const visual=hasPhotos?`<button type="button" class="detail-image-trigger" data-open-lightbox aria-label="Open full-screen view of ${esc(title)}">
+    <img class="detail-main-image" id="main-art-image" src="${esc(pics[0])}" alt="${esc(photoAlt(0))}">
+  </button>
+  <div class="detail-tools">${pager('detail')}<button type="button" class="detail-enlarge" data-open-lightbox>View full screen <span aria-hidden="true">↗</span></button></div>
+  ${thumbnails}`:'<p class="detail-image-empty">Photograph coming soon.</p>';
+  const lightbox=hasPhotos?`<dialog class="artwork-lightbox" id="artwork-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-top">
+      <p class="lightbox-title" id="lightbox-title">${esc(title)}</p>
+      <div class="lightbox-actions">
+        <button type="button" data-lightbox-zoom aria-pressed="false">Zoom in +</button>
+        <button type="button" data-lightbox-close autofocus>Close ×</button>
+      </div>
+    </div>
+    <div class="lightbox-image-area"><img id="lightbox-image" alt=""></div>
+    ${multiple?`<div class="lightbox-bottom">${pager('lightbox')}</div>`:''}
+  </dialog>`:'';
+  document.title=title+' — OFFPLAN.';
+  root.innerHTML=`<article class="detail-layout">
+    <div class="detail-visual">${visual}</div>
+    <div class="detail-info">
+      <p class="eyebrow">OFFPLAN. / ORIGINAL ARTWORK</p>
+      <h1>${esc(title)}</h1>
+      ${status?`<p class="status ${status}"><span class="status-dot" aria-hidden="true"></span>${statusMap[status]}</p>`:''}
+      ${specRows?`<dl class="detail-specs">${specRows}</dl>`:''}
+      ${work.description?`<p class="detail-description">${esc(work.description)}</p>`:''}
+      ${current?`<div class="price-block">${sale&&work.price?`<span class="price-old">${esc(money(work.price))}</span>`:''}<span class="price-current">${esc(money(current))}</span></div>`:''}
+      <a class="inquiry-button" id="ask-work" href="${esc(enquiry)}">Ask about this work <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>${lightbox}`;
+  const footerInquiry=document.querySelector('#inquiry-link');
+  if(footerInquiry)footerInquiry.href=enquiry;
+  if(!hasPhotos)return;
+
+  const image=root.querySelector('#main-art-image');
+  const dialog=root.querySelector('#artwork-lightbox');
+  const fullImage=root.querySelector('#lightbox-image');
+  const imageArea=root.querySelector('.lightbox-image-area');
+  const zoomButton=root.querySelector('[data-lightbox-zoom]');
+  const closeButton=root.querySelector('[data-lightbox-close]');
+  const thumbs=[...root.querySelectorAll('[data-photo-index]')];
+  let selected=0;
+  let zoomed=false;
+  let returnFocus=null;
+
+  function setZoom(next){
+    zoomed=next;
+    imageArea.classList.toggle('is-zoomed',zoomed);
+    zoomButton.setAttribute('aria-pressed',String(zoomed));
+    zoomButton.textContent=zoomed?'Zoom out −':'Zoom in +';
+    requestAnimationFrame(()=>{
+      if(!dialog.open)return;
+      if(zoomed){
+        imageArea.scrollLeft=(imageArea.scrollWidth-imageArea.clientWidth)/2;
+        imageArea.scrollTop=(imageArea.scrollHeight-imageArea.clientHeight)/2;
+      }else{
+        imageArea.scrollLeft=0;
+        imageArea.scrollTop=0;
+      }
+    });
+  }
+  function updateFullImage(){
+    fullImage.src=pics[selected];
+    fullImage.alt=photoAlt(selected);
+  }
+  function selectPhoto(index){
+    selected=(index+pics.length)%pics.length;
+    image.src=pics[selected];
+    image.alt=photoAlt(selected);
+    thumbs.forEach((thumb,i)=>{
+      thumb.classList.toggle('active',i===selected);
+      thumb.setAttribute('aria-pressed',String(i===selected));
+    });
+    root.querySelectorAll('[data-photo-counter]').forEach(label=>label.textContent=counter(selected));
+    if(dialog.open){
+      updateFullImage();
+      setZoom(false);
+    }
+  }
+  thumbs.forEach(thumb=>thumb.addEventListener('click',()=>selectPhoto(Number(thumb.dataset.photoIndex))));
+  root.querySelectorAll('[data-photo-step]').forEach(button=>button.addEventListener('click',()=>selectPhoto(selected+Number(button.dataset.photoStep))));
+  root.querySelectorAll('[data-open-lightbox]').forEach(button=>button.addEventListener('click',()=>{
+    if(typeof dialog.showModal!=='function'){
+      window.open(pics[selected],'_blank','noopener');
+      return;
+    }
+    returnFocus=button;
+    updateFullImage();
+    dialog.showModal();
+    document.body.classList.add('artwork-lightbox-open');
+    setZoom(false);
+    closeButton.focus();
+  }));
+  closeButton.addEventListener('click',()=>dialog.close());
+  zoomButton.addEventListener('click',()=>setZoom(!zoomed));
+  dialog.addEventListener('close',()=>{
+    document.body.classList.remove('artwork-lightbox-open');
+    setZoom(false);
+    if(returnFocus)returnFocus.focus({preventScroll:true});
+  });
+  dialog.addEventListener('keydown',event=>{
+    if(!multiple||zoomed||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    selectPhoto(selected+(event.key==='ArrowRight'?1:-1));
+  });
 }
 document.addEventListener('DOMContentLoaded',()=>{renderGallery();renderDetail();const t=document.querySelector('.menu-toggle');if(t)t.addEventListener('click',()=>document.querySelector('.site-header').classList.toggle('menu-open'))});
