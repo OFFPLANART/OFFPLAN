@@ -76,6 +76,18 @@
       "title": "OFFPLAN No. 05",
       "image": "/images/uploads/abstrakcyjna-fala-w-odcieniach-ziemi.png",
       "year": "2026"
+    },
+    {
+      "salePrice": "1000",
+      "price": "1200",
+      "slug": "untitled-no-05",
+      "dimensions": "100x100",
+      "featured": false,
+      "technique": "Akryl, Lakier",
+      "status": "available",
+      "title": "OFFPLAN No. 06",
+      "image": "/images/uploads/abstrakcyjne-kontury-na-kremowym-tle.png",
+      "year": "2026"
     }
   ]
 }
