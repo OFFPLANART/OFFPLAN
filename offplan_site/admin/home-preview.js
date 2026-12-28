@@ -13,6 +13,9 @@
       const works = Array.isArray(data.works) ? data.works : [];
       const home = data.homepage || {};
       const featured = works.find(w => w.featured && w.image) || works.find(w => w.image);
+      const heroPath = home.hero_image || (featured && featured.image);
+      const heroWork = works.find(w => w.image === heroPath);
+      const heroLabel = heroWork ? heroWork.title || 'Praca wyróżniona' : home.hero_image ? 'Wybrane zdjęcie' : 'Brak pracy wyróżnionej';
       const aboutWork = works[2] && works[2].image ? works[2] : featured;
       const asset = path => {
         if (!path) return '';
@@ -34,8 +37,8 @@
       return h('div',{style:{background:'#f1ece4',color:'#201e1b',padding:'24px',fontFamily:'Arial, sans-serif',minHeight:'100vh'}},
         h('h1',{style:{fontFamily:'Georgia, serif',fontWeight:400,fontSize:'30px',margin:'0 0 8px'}},'OFFPLAN. — podgląd'),
         h('p',{style:{fontSize:'13px',lineHeight:1.55,margin:0}},'Kadry aktualizują się podczas edycji. Proporcje na stronie zależą od rozmiaru ekranu. Zdjęcie HERO jest ukryte w wersji telefonicznej.'),
-        label('HERO',featured ? featured.title || 'Praca wyróżniona' : 'Brak pracy wyróżnionej'),
-        frame(featured && featured.image,'hero','1 / 1',featured && featured.title || 'HERO'),
+        label('HERO',heroLabel),
+        frame(heroPath,'hero','1 / 1',heroLabel),
         label('About','Kadr obok tekstu na komputerze'),
         frame(home.about_image || (aboutWork && aboutWork.image),'about','2.6 / 1','About'),
         label('Works','Zdjęcia prac pozostają nieskadrowane'),

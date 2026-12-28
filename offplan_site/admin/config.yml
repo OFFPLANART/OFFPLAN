@@ -23,9 +23,10 @@ collections:
             required: false
             collapsed: false
             fields:
+              - { label: "HERO — zdjęcie na stronie głównej", name: "hero_image", widget: "image", required: false, hint: "Wybierz z biblioteki mediów lub dodaj nowe zdjęcie. Puste pole = automatyczny wybór pracy wyróżnionej." }
               - { label: "HERO — położenie w poziomie (%)", name: "hero_x", widget: "number", value_type: "int", min: 0, max: 100, step: 5, default: 50, required: false, hint: "0 = lewa, 50 = środek, 100 = prawa." }
               - { label: "HERO — położenie w pionie (%)", name: "hero_y", widget: "number", value_type: "int", min: 0, max: 100, step: 5, default: 50, required: false, hint: "0 = góra, 50 = środek, 100 = dół." }
-              - { label: "HERO — powiększenie (%)", name: "hero_zoom", widget: "number", value_type: "int", min: 100, max: 250, step: 5, default: 100, required: false, hint: "100 = standardowy kadr; większa wartość przybliża obraz. Pracę HERO nadal wybierasz w liście Prace." }
+              - { label: "HERO — powiększenie (%)", name: "hero_zoom", widget: "number", value_type: "int", min: 100, max: 250, step: 5, default: 100, required: false, hint: "100 = standardowy kadr; większa wartość przybliża obraz. Kadrowanie dotyczy tylko obrazu HERO." }
               - { label: "About — zdjęcie obok tekstu", name: "about_image", widget: "image", required: false, hint: "Wybierz z biblioteki mediów lub dodaj nowe zdjęcie. Puste pole = automatyczny wybór pracy." }
               - { label: "About — położenie w poziomie (%)", name: "about_x", widget: "number", value_type: "int", min: 0, max: 100, step: 5, default: 50, required: false, hint: "0 = lewa, 50 = środek, 100 = prawa." }
               - { label: "About — położenie w pionie (%)", name: "about_y", widget: "number", value_type: "int", min: 0, max: 100, step: 5, default: 50, required: false, hint: "0 = góra, 50 = środek, 100 = dół." }

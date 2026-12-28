@@ -27,7 +27,9 @@ async function renderGallery(){
   if(!works.length){grid.innerHTML='<p class="loading">Works coming soon.</p>'}
   else {grid.innerHTML=works.map(w=>`<a class="work-card" href="/work.html?slug=${encodeURIComponent(w.slug||'')}"><img loading="lazy" src="${esc(w.image||'')}" alt="${esc(w.title||'Artwork')}"><div class="work-meta"><span class="work-title">${esc(w.title||'Untitled')}</span><span class="work-dim">${esc(w.dimensions||'')}</span></div></a>`).join('')}
   const featured=works.find(w=>w.featured&&w.image)||works.find(w=>w.image);
-  if(featured)applyHomeFrame(document.querySelector('#hero-art img'),settings,'hero',featured.image,featured.title||'OFFPLAN artwork');
+  const heroPath=settings.hero_image||featured?.image;
+  const heroWork=works.find(w=>w.image===heroPath);
+  if(heroPath)applyHomeFrame(document.querySelector('#hero-art img'),settings,'hero',heroPath,heroWork?.title||'OFFPLAN artwork');
   const aboutWork=works[2]?.image?works[2]:featured;
   const aboutPath=settings.about_image||aboutWork?.image;
   if(aboutPath)applyHomeFrame(document.querySelector('.about-image img'),settings,'about',aboutPath,
