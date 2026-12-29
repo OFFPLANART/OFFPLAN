@@ -860,3 +860,26 @@ body:not(.detail-page) .site-footer .eyebrow {
   #contact.site-footer > a {gap: 12px; font-size: clamp(1.35rem, 5.3vw, 1.5rem);}
   #contact.site-footer .instagram {font-size: clamp(1.35rem, 5.3vw, 1.5rem);}
 }
+
+
+/* Small, consistent hairline arrows: drawn in CSS, not font glyphs. */
+.line-arrow {
+  position: relative;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  vertical-align: middle;
+  color: inherit;
+}
+.line-arrow::before,
+.line-arrow::after {content: ""; position: absolute; display: block; box-sizing: border-box;}
+.line-arrow::before {left: 1px; right: 1px; height: 1px; top: 50%; transform: translateY(-50%); background: currentColor;}
+.line-arrow::after {right: 1px; top: 50%; width: 5px; height: 5px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: translateY(-50%) rotate(45deg);}
+.line-arrow--left {transform: rotate(180deg);}
+.line-arrow--down {transform: rotate(90deg);}
+.line-arrow--ne {transform: rotate(-45deg);}
+.line-arrow--se {transform: rotate(45deg);}
+.hero .scroll-link .line-arrow {margin-left: 9px;}
+.detail-page .back-link .line-arrow {margin-right: 6px;}
+.detail-page .detail-enlarge .line-arrow {margin-left: 6px;}

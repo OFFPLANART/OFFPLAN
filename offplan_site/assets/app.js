@@ -64,9 +64,9 @@ async function renderDetail(){
   const photoAlt=index=>multiple?`${title} — image ${index+1} of ${pics.length}`:title;
   const counter=index=>`${String(index+1).padStart(2,'0')} / ${String(pics.length).padStart(2,'0')}`;
   const pager=(placement)=>multiple?`<div class="${placement==='lightbox'?'lightbox-pager':'detail-pager'}" aria-label="Image navigation">
-    <button type="button" data-photo-step="-1" aria-label="Previous image">←</button>
+    <button type="button" data-photo-step="-1" aria-label="Previous image"><span class="line-arrow line-arrow--left" aria-hidden="true"></span></button>
     <span class="photo-counter" data-photo-counter aria-live="polite">${counter(0)}</span>
-    <button type="button" data-photo-step="1" aria-label="Next image">→</button>
+    <button type="button" data-photo-step="1" aria-label="Next image"><span class="line-arrow line-arrow--right" aria-hidden="true"></span></button>
   </div>`:'';
   const thumbnails=multiple?`<div class="detail-thumbs" aria-label="Artwork photographs">
     ${pics.map((path,i)=>`<button type="button" class="${i===0?'active':''}" data-photo-index="${i}" aria-label="View image ${i+1} of ${pics.length}" aria-pressed="${i===0}"><img loading="lazy" src="${esc(path)}" alt=""></button>`).join('')}
@@ -74,7 +74,7 @@ async function renderDetail(){
   const visual=hasPhotos?`<button type="button" class="detail-image-trigger" data-open-lightbox aria-label="Open full-screen view of ${esc(title)}">
     <img class="detail-main-image" id="main-art-image" src="${esc(pics[0])}" alt="${esc(photoAlt(0))}">
   </button>
-  <div class="detail-tools">${pager('detail')}<button type="button" class="detail-enlarge" data-open-lightbox>View full screen <span aria-hidden="true">↗</span></button></div>
+  <div class="detail-tools">${pager('detail')}<button type="button" class="detail-enlarge" data-open-lightbox>View full screen <span class="line-arrow line-arrow--ne" aria-hidden="true"></span></button></div>
   ${thumbnails}`:'<p class="detail-image-empty">Photograph coming soon.</p>';
   const lightbox=hasPhotos?`<dialog class="artwork-lightbox" id="artwork-lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-top">
