@@ -3,10 +3,11 @@
     "hero_x": 50,
     "hero_y": 100,
     "hero_zoom": 100,
-    "about_image": "/images/uploads/abstrakcyjne-kontury-na-kremowym-tle.png",
+    "about_image": "/images/uploads/przenikające-się-kremowe-wstęgi-na-butelkowej-zieleni.png",
     "about_x": 50,
-    "about_y": 65,
-    "about_zoom": 100
+    "about_y": 50,
+    "about_zoom": 100,
+    "hero_image": "/images/uploads/abstrakcyjny-łuk-burgundowej-impasty.png"
   },
   "works": [
     {
@@ -19,7 +20,7 @@
       "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 01",
-      "image": "/images/uploads/abstrakcyjny-łuk-burgundowej-impasty.png",
+      "image": "/images/uploads/burgundowa-abstrakcja-z-kremowymi-śladami.png",
       "description": "Przykładowy opis pracy. Zastąp go własnym tekstem lub pozostaw puste pole.",
       "year": "2026"
     },
