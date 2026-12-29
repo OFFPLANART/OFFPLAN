@@ -830,21 +830,33 @@ body:not(.detail-page) .site-footer .eyebrow {
   #contact.site-footer .instagram {grid-column: auto;}
   #contact.site-footer .copyright {grid-column: 1 / -1;}
 }
-.detail-page .inquiry-button {justify-content: flex-start; gap: 10px;}
-.detail-page .inquiry-button span {font-size: inherit;}
+/* Artwork enquiries: phone and email are identical, quiet text links. */
+.detail-page .inquiry-button,
 .detail-page .detail-email {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 9px;
   width: fit-content;
-  margin-top: 12px;
+  min-height: 0;
+  margin-top: 0;
   padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
   font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  letter-spacing: normal;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: none;
 }
+.detail-page .inquiry-button {margin-top: 20px;}
+.detail-page .inquiry-button span,
+.detail-page .detail-email span {font-size: inherit; text-decoration: underline; text-underline-offset: 4px;}
+.detail-page .inquiry-button:hover,
+.detail-page .detail-email:hover {background: transparent; color: var(--ink); opacity: .7;}
 @media (max-width: 600px) {
-  .detail-page .detail-email {min-height: 44px;}
+  .detail-page .inquiry-button, .detail-page .detail-email {min-height: 44px;}
   #contact.site-footer > a {gap: 12px; font-size: clamp(1.35rem, 5.3vw, 1.5rem);}
   #contact.site-footer .instagram {font-size: clamp(1.35rem, 5.3vw, 1.5rem);}
 }
