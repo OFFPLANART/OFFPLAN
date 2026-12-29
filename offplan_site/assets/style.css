@@ -886,3 +886,7 @@ body:not(.detail-page) .site-footer .eyebrow {
 .hero .scroll-link .line-arrow {margin-left: 9px;}
 .detail-page .back-link .line-arrow {margin-right: 6px;}
 .detail-page .detail-enlarge .line-arrow {margin-left: 6px;}
+
+
+/* No demo flash while CMS-selected artwork loads. Keep the existing frame dimensions. */
+.hero-art img[hidden], .about-image img[hidden] {visibility: hidden;}

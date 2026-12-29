@@ -9,7 +9,7 @@ function clampFrameValue(value,min,max,fallback){
 }
 function applyHomeFrame(img,settings,prefix,src,alt){
   if(!img||!src)return;
-  img.src=src;
+  img.hidden=true;
   img.alt=alt;
   const x=clampFrameValue(settings[prefix+'_x'],0,100,50);
   const y=clampFrameValue(settings[prefix+'_y'],0,100,50);
@@ -17,6 +17,11 @@ function applyHomeFrame(img,settings,prefix,src,alt){
   img.style.objectPosition=x+'% '+y+'%';
   img.style.transformOrigin=x+'% '+y+'%';
   img.style.transform='scale('+zoom+')';
+  // Reveal only the selected CMS image once it is ready, never a demo image.
+  const reveal=()=>{if(img.naturalWidth>0)img.hidden=false;};
+  img.addEventListener('load',reveal,{once:true});
+  img.src=src;
+  if(img.complete&&img.naturalWidth>0){img.removeEventListener('load',reveal);reveal();}
 }
 async function renderGallery(){
   const grid=document.querySelector('#works-grid');
