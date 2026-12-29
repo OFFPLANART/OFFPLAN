@@ -97,7 +97,8 @@ async function renderDetail(){
       ${specRows?`<dl class="detail-specs">${specRows}</dl>`:''}
       ${work.description?`<p class="detail-description">${esc(work.description)}</p>`:''}
       ${current?`<div class="price-block">${sale&&work.price?`<span class="price-old">${esc(money(work.price))}</span>`:''}<span class="price-current">${esc(money(current))}</span></div>`:''}
-      <a class="inquiry-button" id="ask-work" href="${esc(enquiry)}" aria-label="Call OFFPLAN about ${esc(title)} at +48 796 445 777">Call +48 796 445 777 <span aria-hidden="true">↗</span></a>
+      <a class="inquiry-button" id="ask-work" href="${esc(enquiry)}" aria-label="Call OFFPLAN about ${esc(title)}"><svg class="contact-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 3a2 2 0 0 1-.5 2.1L8 10.1a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c1 .3 2 .6 3 .7a2 2 0 0 1 1.6 1.9Z"/></svg><span>Phone</span></a>
+      <a class="detail-email" href="mailto:offplan.art@gmail.com?subject=${esc(encodeURIComponent('Enquiry about '+title))}" aria-label="Email OFFPLAN about ${esc(title)}"><svg class="contact-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg><span>Email</span></a>
     </div>
   </article>${lightbox}`;
   if(!hasPhotos)return;

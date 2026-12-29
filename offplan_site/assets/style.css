@@ -811,3 +811,34 @@ body:not(.detail-page) .site-footer .eyebrow {
   #contact .contact-arrow {display: none;}
   #contact .copyright {margin-top: 15px;}
 }
+
+
+/* Contact — small outline icons and readable labels, without exposed contact details. */
+.contact-icon {flex: 0 0 auto; display: block; width: 17px; height: 17px;}
+#contact.site-footer > a {display: flex; align-items: center; gap: 9px; color: var(--ink);}
+#contact.site-footer > a span {margin-left: 0;}
+#contact.site-footer > a:focus-visible, .detail-page .detail-email:focus-visible {outline: 1px solid currentColor; outline-offset: 4px;}
+@media (min-width: 801px) {
+  #contact.site-footer {grid-template-columns: minmax(0, 1fr) max-content max-content max-content;}
+  #contact.site-footer > a {font-size: 13px;}
+}
+@media (min-width: 601px) and (max-width: 800px) {
+  #contact.site-footer .instagram {grid-column: auto; font-size: 13px;}
+}
+.detail-page .inquiry-button {justify-content: flex-start; gap: 10px;}
+.detail-page .inquiry-button span {font-size: inherit;}
+.detail-page .detail-email {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .detail-page .detail-email {min-height: 44px;}
+  #contact.site-footer > a {gap: 12px;}
+}
