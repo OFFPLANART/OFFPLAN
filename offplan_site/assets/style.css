@@ -857,8 +857,11 @@ body:not(.detail-page) .site-footer .eyebrow {
 .detail-page .detail-email:hover {background: transparent; color: var(--ink); opacity: .7;}
 @media (max-width: 600px) {
   .detail-page .inquiry-button, .detail-page .detail-email {min-height: 44px;}
-  #contact.site-footer > a {gap: 12px; font-size: clamp(1.35rem, 5.3vw, 1.5rem);}
-  #contact.site-footer .instagram {font-size: clamp(1.35rem, 5.3vw, 1.5rem);}
+  #contact.site-footer {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;}
+  #contact.site-footer > div {grid-column: 1 / -1; margin-bottom: 12px;}
+  #contact.site-footer > a, #contact.site-footer .instagram {grid-column: auto; font-size: clamp(12px, 3.8vw, 15px); gap: 5px; letter-spacing: 0; white-space: nowrap; padding-inline: 0;}
+  #contact.site-footer > a .contact-icon {width: 14px; height: 14px; flex-basis: 14px;}
+  #contact.site-footer .copyright {grid-column: 1 / -1;}
 }
 
 
