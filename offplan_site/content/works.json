@@ -17,11 +17,13 @@
       "dimensions": "100 × 120 cm",
       "featured": true,
       "technique": "Akryl, technika mieszana",
-      "gallery": [],
+      "gallery": [
+        "/images/uploads/burgundzkie-płótno-w-muzeum.png"
+      ],
       "status": "available",
       "title": "OFFPLAN No. 01",
       "image": "/images/uploads/burgundowa-abstrakcja-z-kremowymi-śladami.png",
-      "description": "Przykładowy opis pracy. Zastąp go własnym tekstem lub pozostaw puste pole.",
+      "description": "",
       "year": "2026"
     },
     {
@@ -31,7 +33,9 @@
       "dimensions": "80 × 100 cm",
       "featured": true,
       "technique": "Akryl, struktura",
-      "gallery": [],
+      "gallery": [
+        "/images/uploads/monochromatyczne-marmurkowanie-na-płótnie.png"
+      ],
       "status": "available",
       "title": "OFFPLAN No. 02",
       "image": "/images/uploads/monochromatyczny-impastowy-wir-farby.png",
@@ -48,7 +52,7 @@
       "gallery": [],
       "status": "sold",
       "title": "OFFPLAN No. 03",
-      "image": "/images/uploads/różowe-impasto-z-abstrakcyjną-smugą.png",
+      "image": "/images/uploads/różowo-kremowa-abstrakcja-z-ukośnym-marmurkiem.png",
       "description": "",
       "year": "2026"
     },
@@ -62,20 +66,8 @@
       "gallery": [],
       "status": "available",
       "title": "OFFPLAN No. 04",
-      "image": "/images/uploads/abstrakcyjna-fala-impasto-na-dwóch-tłach.png",
+      "image": "/images/uploads/dwukolorowe-płótno-z-marmurową-wstęgą.png",
       "description": "",
-      "year": "2026"
-    },
-    {
-      "price": "1500",
-      "slug": "untitled-no-05",
-      "dimensions": "100x120",
-      "featured": false,
-      "technique": "Akryl",
-      "gallery": [],
-      "status": "available",
-      "title": "OFFPLAN No. 05",
-      "image": "/images/uploads/abstrakcyjna-fala-w-odcieniach-ziemi.png",
       "year": "2026"
     },
     {
@@ -85,6 +77,9 @@
       "dimensions": "100x100",
       "featured": false,
       "technique": "Akryl, Lakier",
+      "gallery": [
+        "/images/uploads/kremowe-linie-topograficzne-na-płótnie.png"
+      ],
       "status": "available",
       "title": "OFFPLAN No. 06",
       "image": "/images/uploads/abstrakcyjne-kontury-na-kremowym-tle.png",
