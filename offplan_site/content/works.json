@@ -49,10 +49,12 @@
       "dimensions": "90 × 110 cm",
       "featured": true,
       "technique": "Akryl na płótnie",
-      "gallery": [],
+      "gallery": [
+        "/images/uploads/różowo-kremowa-abstrakcja-z-ukośnym-marmurkiem.png"
+      ],
       "status": "sold",
       "title": "OFFPLAN No. 03",
-      "image": "/images/uploads/różowo-kremowa-abstrakcja-z-ukośnym-marmurkiem.png",
+      "image": "/images/uploads/różowe-impasto-z-abstrakcyjną-smugą.png",
       "description": "",
       "year": "2026"
     },
@@ -63,10 +65,12 @@
       "dimensions": "70 × 90 cm",
       "featured": false,
       "technique": "Technika mieszana",
-      "gallery": [],
+      "gallery": [
+        "/images/uploads/dwukolorowe-płótno-z-marmurową-wstęgą.png"
+      ],
       "status": "available",
       "title": "OFFPLAN No. 04",
-      "image": "/images/uploads/dwukolorowe-płótno-z-marmurową-wstęgą.png",
+      "image": "/images/uploads/abstrakcyjna-fala-impasto-na-dwóch-tłach.png",
       "description": "",
       "year": "2026"
     },
